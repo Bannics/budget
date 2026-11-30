@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f2">
+  <title>Budget Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1>Budget calculator</h1>
+        <p class="intro">See what’s coming in, what’s going out, and what you have left.</p>
+      </div>
+      <label class="currency-control" for="currency">
+        <span>Currency</span>
+        <select id="currency" aria-label="Currency">
+          <option value="USD">USD ($)</option>
+          <option value="CAD">CAD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD ($)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="summary-grid" aria-label="Budget summary">
+      <article class="summary-card">
+        <p>Total income</p>
+        <strong id="income-total">$0.00</strong>
+      </article>
+      <article class="summary-card">
+        <p>Total expenses</p>
+        <strong id="expense-total">$0.00</strong>
+      </article>
+      <article class="summary-card balance-card">
+        <p>Money left</p>
+        <strong id="balance-total">$0.00</strong>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR MONTHLY PLAN</p>
+          <h2 id="add-heading">Add an item</h2>
+        </div>
+      </div>
+      <form id="budget-form">
+        <label class="field description-field">
+          <span>Description</span>
+          <input id="description" name="description" type="text" maxlength="60" placeholder="e.g. Rent or Paycheck" required>
+        </label>
+        <label class="field">
+          <span>Amount</span>
+          <input id="amount" name="amount" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" placeholder="0.00" required>
+        </label>
+        <label class="field">
+          <span>Type</span>
+          <select id="type" name="type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+        <button class="add-button" type="submit">Add item</button>
+      </form>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel items-panel" aria-labelledby="items-heading">
+      <div class="items-heading">
+        <div>
+          <p class="eyebrow">AT A GLANCE</p>
+          <h2 id="items-heading">Budget items</h2>
+        </div>
+        <button class="clear-button" id="clear-button" type="button" hidden>Clear all</button>
+      </div>
+      <ul class="items-list" id="items-list" aria-live="polite"></ul>
+      <p class="empty-state" id="empty-state">No items yet. Add your income and expenses to get started.</p>
+    </section>
+    <footer> Your budget is saved on this device. </footer>
+  </main>
+</body>
+</html>
